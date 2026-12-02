@@ -1,489 +1,453 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Be My Valentine 💕 | Romantic Pink E-Postcard</title>
-  
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ပြန်ချစ်ပါလားမမရယ် ❤️</title>
+    <style>
+        @keyframes liquidGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
 
-  <style>
-    * {
-      font-family: 'Times New Roman', Times, serif !important;
-    }
+        body {
+            background: linear-gradient(-45deg, #ff6a88, #ff99ac, #f35588, #7f00ff, #00c6ff);
+            background-size: 400% 400%;
+            animation: liquidGradient 12s ease infinite;
+            font-family: 'Myanmar3', 'Pyidaungsu', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
 
-    body {
-      font-family: 'Times New Roman', Times, serif;
-      overflow-x: hidden;
-    }
+        .container {
+            text-align: center;
+            max-width: 480px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+        }
 
-    .handwriting {
-      font-family: 'Times New Roman', Times, serif;
-      font-style: italic;
-    }
+        img {
+            width: 160px;
+            height: 160px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+        }
 
-    .romantic-pink-grid {
-      background-color: #fff0f6;
-      background-image: 
-        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 228, 240, 0.45) 55%, rgba(251, 207, 232, 0.85) 100%),
-        repeating-linear-gradient(45deg, rgba(244, 114, 182, 0.16) 0px, rgba(244, 114, 182, 0.16) 1px, transparent 1px, transparent 28px),
-        repeating-linear-gradient(-45deg, rgba(244, 114, 182, 0.16) 0px, rgba(244, 114, 182, 0.16) 1px, transparent 1px, transparent 28px),
-        linear-gradient(to right, rgba(236, 72, 153, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(236, 72, 153, 0.08) 1px, transparent 1px);
-      background-size: 100% 100%, 40px 40px, 40px 40px, 20px 20px, 20px 20px;
-    }
+        h1 {
+            color: #fff;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            font-weight: bold;
+        }
 
-    .bg-hearts {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            margin-top: 25px;
+            min-height: 90px;
+        }
 
-    .heart-particle {
-      position: absolute;
-      bottom: -10vh;
-      animation: floatUp linear infinite;
-      user-select: none;
-      filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.6));
-    }
+        button {
+            padding: 12px 28px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: background 0.3s ease;
+        }
 
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) rotate(0deg) scale(0.7);
-        opacity: 0.9;
-      }
-      50% {
-        opacity: 1;
-        filter: drop-shadow(0 0 15px rgba(236, 72, 153, 0.85));
-      }
-      100% {
-        transform: translateY(-115vh) rotate(360deg) scale(1.3);
-        opacity: 0;
-      }
-    }
+        #yesBtn {
+            background: linear-gradient(135deg, rgba(255, 65, 108, 0.95), rgba(255, 75, 43, 0.95));
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 8px 25px rgba(255, 65, 108, 0.5);
+            z-index: 5;
+        }
 
-    .animate-envelope-pop {
-      animation: envelopePopReveal 1.3s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
-    }
+        #yesBtn:hover {
+            box-shadow: 0 12px 30px rgba(255, 65, 108, 0.8);
+            background: linear-gradient(135deg, rgba(255, 65, 108, 1), rgba(255, 75, 43, 1));
+        }
 
-    @keyframes envelopePopReveal {
-      0% {
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(0) rotateY(-180deg) rotateZ(-25deg);
-        opacity: 0;
-      }
-      60% {
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(1.15) rotateY(15deg) rotateZ(6deg);
-        opacity: 1;
-      }
-      80% {
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(0.95) rotateY(-5deg) rotateZ(-3deg);
-      }
-      100% {
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%) scale(1) rotateY(0deg) rotateZ(0deg);
-        opacity: 1;
-      }
-    }
+        #noBtn {
+            background: rgba(255, 255, 255, 0.3);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: left 0.2s ease-out, top 0.2s ease-out;
+        }
 
-    .envelope-hover-float {
-      animation: envelopeFloat 2.4s ease-in-out infinite alternate;
-    }
+        #noBtn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            color: #222;
+        }
 
-    @keyframes envelopeFloat {
-      0% { transform: translateY(0px) rotate(-2deg); }
-      100% { transform: translateY(-12px) rotate(2deg); }
-    }
+        #warning-text {
+            color: #fff;
+            font-size: 16px;
+            margin-top: 20px;
+            font-weight: bold;
+            height: 25px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+        }
 
-    .animate-bounce-gentle {
-      animation: bounceGentle 1.4s infinite alternate ease-in-out;
-    }
+        /* Realistic Paper Note Styling */
+        .paper-note {
+            background: #fdfbf7;
+            background-image: linear-gradient(#f1e7d0 1px, transparent 1px);
+            background-size: 100% 28px;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+            max-height: 480px;
+            overflow-y: auto;
+            text-align: left;
+            color: #2c2c2c;
+            border: 1px solid #dcd1b5;
+            position: relative;
+        }
 
-    @keyframes bounceGentle {
-      0% { transform: translateY(0) scale(1); }
-      100% { transform: translateY(-6px) scale(1.04); }
-    }
+        .paper-note h2 {
+            color: #d63031;
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 2px dashed #e8d7be;
+            padding-bottom: 8px;
+        }
 
-    .romantic-stationery {
-      background-color: #fff9fb;
-      background-image: 
-        linear-gradient(to right, transparent 34px, rgba(244, 114, 182, 0.35) 34px, rgba(244, 114, 182, 0.35) 36px, transparent 36px),
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(251, 207, 232, 0.65) 32px);
-      border: 3px solid #f9a8d4;
-      box-shadow: 
-        0 25px 50px -12px rgba(190, 24, 93, 0.28),
-        0 0 0 6px rgba(255, 255, 255, 0.85),
-        inset 0 0 30px rgba(253, 242, 248, 0.9);
-    }
+        .paper-content {
+            font-size: 16px;
+            line-height: 28px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-weight: 500;
+        }
 
-    .jelly-pink-yes {
-      background: linear-gradient(180deg, #ff7eb3 0%, #ff477e 55%, #e11d48 100%);
-      border-radius: 22px;
-      border-top: 2px solid #ffc2d1;
-      border-bottom: 4px solid #9f1239;
-      box-shadow: 
-        0 10px 25px -5px rgba(225, 29, 72, 0.5),
-        inset 0 2px 6px rgba(255, 255, 255, 0.65);
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .jelly-pink-yes:hover {
-      background: linear-gradient(180deg, #ff8fab 0%, #ff5c8a 55%, #f43f5e 100%);
-      box-shadow: 
-        0 14px 30px -4px rgba(225, 29, 72, 0.65),
-        inset 0 2px 8px rgba(255, 255, 255, 0.85);
-    }
-    .jelly-pink-yes:active {
-      border-bottom-width: 1px;
-    }
+        /* Final Question inside Paper */
+        #final-section {
+            margin-top: 20px;
+            border-top: 2px dashed #e8d7be;
+            padding-top: 15px;
+            text-align: center;
+            display: none;
+        }
 
-    .glass-pink-no {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-radius: 22px;
-      border: 2px solid rgba(244, 114, 182, 0.55);
-      border-bottom: 4px solid rgba(244, 114, 182, 0.75);
-      box-shadow: 0 8px 20px rgba(244, 114, 182, 0.18);
-      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .glass-pink-no:hover {
-      background: rgba(255, 241, 242, 0.92);
-      border-color: #ec4899;
-    }
+        #final-section p {
+            font-weight: bold;
+            color: #d63031;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
 
-    .text-glow-pink {
-      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.95), 0 0 20px rgba(244, 114, 182, 0.35);
-    }
-  </style>
+        .final-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .final-btn-yes {
+            background: #27ae60 !important;
+            color: white !important;
+            padding: 8px 20px !important;
+            font-size: 16px !important;
+            border-radius: 20px !important;
+        }
+
+        .final-btn-no {
+            background: #e74c3c !important;
+            color: white !important;
+            padding: 8px 20px !important;
+            font-size: 16px !important;
+            border-radius: 20px !important;
+        }
+
+        /* Stats List Styling */
+        .stats-box {
+            background: #fff5f5;
+            border: 1px dashed #e8d7be;
+            padding: 12px 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .stats-box h3 {
+            color: #d63031;
+            font-size: 15px;
+            margin: 0 0 8px 0;
+            text-align: center;
+        }
+
+        .stats-box ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 14px;
+            line-height: 22px;
+            color: #444;
+        }
+    </style>
 </head>
-
-<body class="romantic-pink-grid min-h-screen flex items-center justify-center p-4 relative overflow-x-hidden selection:bg-pink-500 selection:text-white">
-
-  <div id="heartsContainer" class="bg-hearts"></div>
-
-  <div class="absolute top-12 left-8 w-44 h-44 bg-pink-300 rounded-full blur-3xl opacity-45 animate-pulse pointer-events-none"></div>
-  <div class="absolute bottom-12 right-8 w-52 h-52 bg-rose-300 rounded-full blur-3xl opacity-45 animate-pulse pointer-events-none"></div>
-
-  <main class="relative z-10 w-full max-w-sm sm:max-w-md p-4 sm:p-6 text-center my-auto">
-
-    <div id="contentBox" class="flex flex-col items-center justify-center min-h-[350px]">
-      
-      <div class="relative w-52 h-52 sm:w-60 sm:h-60 mb-5">
-        <img id="gifImage" 
-             src="https://media.tenor.com/dnlemy1CA9EAAAAi/bubu-dudu-sseeyall.gif" 
-             alt="Love Proposal Cute GIF" 
-             class="w-full h-full object-cover">
-      </div>
-
-      <h1 id="questionText" class="text-2xl sm:text-3xl font-bold text-rose-950 mb-7 leading-relaxed min-h-[3.5rem] flex items-center justify-center px-2 text-glow-pink">
-        စိတ်ကောက်ပြေပါတော့နော် မမ ❤️
-      </h1>
-
-      <div id="buttonGroup" class="flex flex-wrap items-center justify-center gap-4 w-full">
-        <!-- Yes Button -->
-        <button id="yesBtn" onclick="handleYesClick()" 
-                class="jelly-pink-yes text-white font-bold py-3.5 px-9 text-lg sm:text-xl flex items-center gap-2 cursor-pointer">
-          <span>Yes</span> 💖
-        </button>
-
-        <button id="noBtn" onclick="handleNoClick()" 
-                class="glass-pink-no text-rose-900 font-bold py-3.5 px-7 text-base sm:text-lg flex items-center gap-1.5 cursor-pointer">
-          <span>No</span> 🥺
-        </button>
-      </div>
-
-    </div>
-  </main>
-
-  <div id="envelopeBackdrop" class="fixed inset-0 bg-rose-950/35 backdrop-blur-xs z-30 hidden transition-opacity duration-300"></div>
-
-  <div id="floatingPostcard" 
-       onclick="openApologyLetter()" 
-       class="fixed z-40 hidden cursor-pointer flex flex-col items-center group">
-    
-    <div class="relative envelope-hover-float flex flex-col items-center">
-      <!-- Radiant Pink Glow Behind Envelope -->
-      <div class="absolute inset-0 bg-pink-400/40 rounded-full blur-2xl scale-110 animate-pulse"></div>
-      
-      <div class="relative w-48 h-48 sm:w-56 sm:h-56 filter drop-shadow-[0_18px_30px_rgba(225,29,72,0.4)] transform group-hover:scale-105 transition-transform duration-300">
-        <img src="https://i.ibb.co/hFVV1KZF/hh7786.png" 
-             alt="Floating Envelope" 
-             class="w-full h-full object-contain">
-      </div>
-
-      <div class="relative bg-white/95 backdrop-blur-sm text-rose-900 text-sm sm:text-base font-bold px-6 py-2.5 rounded-full shadow-xl -mt-3 animate-bounce-gentle border-2 border-pink-400 flex items-center justify-center">
-        Tap to Open Your Letter
-      </div>
-    </div>
-  </div>
-
-  <div id="letterModal" class="fixed inset-0 bg-rose-950/60 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300 overflow-y-auto">
-    
-    <div id="paperLetter" class="romantic-stationery rounded-[28px] w-full max-w-sm sm:max-w-md p-6 sm:p-8 pl-11 sm:pl-12 relative transform scale-90 transition-transform duration-300 my-auto">
-      
-      <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-bold px-4 py-1 rounded-full shadow-md border-2 border-white flex items-center justify-center whitespace-nowrap">
-        SPECIAL NOTE
-      </div>
-
-      <button onclick="closeApologyLetter()" class="absolute top-3.5 right-3.5 text-pink-600 hover:text-rose-800 text-xl font-bold w-8 h-8 rounded-full bg-pink-100/90 hover:bg-pink-200 flex items-center justify-center transition-colors shadow-sm cursor-pointer">
-        ×
-      </button>
-
-      <div class="inline-flex items-center gap-1.5 border-2 border-dotted border-pink-400 rounded-lg px-2.5 py-1 text-[11px] text-pink-600 font-bold bg-white/90 shadow-sm mb-3 transform -rotate-2">
-        <span>💌 POSTMARKED WITH LOVE</span>
-      </div>
-
-      <div class="text-rose-600 font-bold text-xl sm:text-2xl mb-3 pb-2 border-b-2 border-dashed border-pink-300 flex items-center gap-2">
-        <span>To my special someone...</span> 🌸
-      </div>
-
-      <div class="text-rose-950 text-sm sm:text-[15px] leading-[32px] space-y-2 my-3 font-bold">
-        <p class="first-letter:text-xl first-letter:font-bold first-letter:text-pink-600">
-         <br>မောင်မောင်တို့ကြားမှာ အလွဲအမှားတွေ၊ စိတ်ကောက်စရာတွေ ရှိခဲ့ရင် အားလုံးအတွက် တကယ်တောင်းပန်ပါတယ်နော်။ မမ မရှိတဲ့အချိန်တွေမှာ မောင်မောင်ဘဝက ဘယ်လိုမှ မပြည့်စုံဘူးဆိုတာ ပိုပြီးနားလည်လာခဲ့ရတယ်။
-        </p>
-        <p>
-          နောက်ဆိုရင် နားလည်မှုလွဲတာတွေ လျှော့ပြီး မင်းစိတ်ချမ်းသာအောင် အရင်ကထက် ပိုဂရုစိုက်ပေးပါ့မယ်။ ဘယ်လိုအခက်အခဲပဲ ရှိရှိ လက်တွဲမဖြုတ်ဘဲ ထပ်မဝေးကြရအောင်နော်... အရမ်းချစ်တယ် ❤️
-        </p>
-      </div>
-
-      <div class="mt-4 pt-3 border-t border-dashed border-pink-300 flex items-end justify-between">
-        <div class="text-pink-400 text-xl">
-          🌷✨
+<body>
+    <div class="container" id="main-container">
+        <!-- Cute GIF -->
+        <img src="https://media1.tenor.com/m/J9mOaXMbKygAAAAC/mochi-pet.gif" alt="Cute GIF" id="main-gif">
+        <h1 id="main-title">9 - 1 =8 လားမမ ?❤️</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="handleYes()">💖 Yes</button>
+            <button id="noBtn" onclick="handleNo()">🚫 No</button>
         </div>
-        <div class="text-right">
-          <p class="text-rose-700/80 text-xs font-bold">Forever & Always...</p>
-          <p class="text-pink-600 font-bold text-lg sm:text-xl handwriting mt-0.5">
-            With all my love 💕
-          </p>
-        </div>
-      </div>
-
-      <div class="mt-5 text-center">
-        <button onclick="handleFinalAcceptClick()" class="jelly-pink-yes text-white font-bold px-7 py-3 rounded-2xl text-sm sm:text-base w-full sm:w-auto cursor-pointer">
-          လက်ခံပါတယ် ❤️
-        </button>
-      </div>
-
+        <div id="warning-text"></div>
     </div>
-  </div>
 
-  <script>
-    const FORMSPREE_URL = "https://formspree.io/f/mppdvoke";
+    <script>
+        let currentStep = 0;
+        let noTextIndex = 0;
 
-    const proposalData = [
-      {
-        question: "တကယ်ကြီး ငြင်းတော့မှာလားဟင်... 🥺",
-        gif: "https://media.tenor.com/3agHGK04Fn8AAAAi/dudusohungrybowl.gif"
-      },
-      {
-        question: "မငြင်းပါနဲ့နော်...  🌸",
-        gif: "https://media.tenor.com/5IRHkK2k-E8AAAAi/dudu.gif"
-      },
-      {
-        question: "စိတ်ဆိုးပြေပါတော့ နော်... မောင်မောင် မှားပါတယ် 🥹",
-        gif: "https://media.tenor.com/7lDNjrucw_8AAAAi/sseeyall-bubu-dudu.gif"
-      },
-      {
-        question: "ဒီလောက်တောင် ရက်စက်ရလားကွာ... 💔",
-        gif: "https://media.tenor.com/HpFJPHHQk-kAAAAi/paper-bag-dudu.gif"
-      },
-      {
-        question: "No ခလုတ်ပျောက်သွားပြီ Yes ပဲ နှိပ်တော့ 😤💖",
-        gif: "https://media.tenor.com/TkfrjgGao-gAAAAi/dudu-bubu-dudu-kiss.gif"
-      }
-    ];
+        let stats = {
+            step1: { yesClicks: 0, noClicks: 0 },
+            step2: { yesClicks: 0, noClicks: 0 },
+            step3: { yesClicks: 0, noClicks: 0 },
+            finalAnswer: ''
+        };
 
-    let currentIndex = 0;
-    let yesScale = 1;
-    let noScale = 1;
-    let noCount = 0;
+        const steps = [
+            {
+                title: "9 - 1 =8 လားမမ ?❤️",
+                img: "https://media1.tenor.com/m/J9mOaXMbKygAAAAC/mochi-pet.gif"
+            },
+            {
+                title: "တကယ် ချစ်တာလား ဟိဟိ ? 🤔",
+                img: "https://media.tenor.com/818cyhOFGhQAAAAi/peach-and-goma-peach-and-goma-heart.gif"
+            },
+            {
+                title: "ဟိ..ဒါဆိုမမ ကျတော့ရည်းစားလေးဖြစ်ပြီနော်..",
+                img: "https://media.tenor.com/JxLxjfxu1O0AAAAi/blanket-mochi-cat.gif"
+            }
+        ];
 
-    function sendFormspreeData(data) {
-      if (!FORMSPREE_URL) return;
-      fetch(FORMSPREE_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json"
-        },
-        body: JSON.stringify(data)
-      }).catch(err => console.log("Formspree Send Error:", err));
-    }
+        const noButtonTexts = [
+            "🚫 No",
+            "စဉ်းစားဦးလေ 🤭",
+            "မမရယ် မငြင်းပါနဲ့ 🥺",
+            "သေချာလို့လား 🤔",
+            "မရဘူးလေ 😜",
+            "Yes ပဲနှိပ်ပါတော့ 💖"
+        ];
 
-    function createHearts() {
-      const heartsContainer = document.getElementById('heartsContainer');
-      const heartIcons = ['💖', '🌸', '💕', '💗', '🌷', '✨', '💓', '🎀'];
+        const warnings = [
+            "ဟိတ်... No ကိုနှိပ်လို့မရဘူးနော်! 😜",
+            "စဉ်းစားဉီးလေ မမရယ်... တခြားဟာရွေးလိုက်! 🤭",
+            "မရဘူးလေ၊ Yes ပဲနှိပ်ရမယ်! 💖",
+            "နောက်တစ်ခါ ထပ်မနှိပ်နဲ့တော့နော်! 😤",
+            "မငြင်းနဲ့တော့၊ ချစ်တယ်လို့ပြောလိုက်တော့! 🥰"
+        ];
 
-      for (let i = 0; i < 12; i++) {
-        const heart = document.createElement('div');
-        heart.classList.add('heart-particle');
-        heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
-        heart.style.left = Math.random() * 100 + 'vw';
-        heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
-        heart.style.animationDelay = (Math.random() * 5) + 's';
-        heart.style.fontSize = (Math.random() * 1.4 + 1.1) + 'rem';
-        heartsContainer.appendChild(heart);
-      }
-    }
+        function handleNo() {
+            const noBtn = document.getElementById('noBtn');
 
-    function handleNoClick() {
-      noCount++;
+            if (currentStep === 0) {
+                stats.step1.noClicks++;
+                noTextIndex = (noTextIndex + 1) % noButtonTexts.length;
+                noBtn.innerText = noButtonTexts[noTextIndex];
+                showWarning();
+            } else if (currentStep === 1) {
+                stats.step2.noClicks++;
+                moveNoButton(); // နှိပ်လိုက်မှ Screen ပေါ် လွတ်ရာပြေးမည်
+                showWarning();
+            } else if (currentStep === 2) {
+                stats.step3.noClicks++;
+                noBtn.innerText = "💖 Yes";
+                noBtn.style.background = "linear-gradient(135deg, rgba(255, 65, 108, 0.95), rgba(255, 75, 43, 0.95))";
+                noBtn.style.color = "white";
+                noBtn.onclick = handleYes;
+                noBtn.style.position = 'static';
+                
+                document.getElementById('warning-text').innerText = " No လေးက Yes ဖြစ်သွားပြီ! 🥰";
+            }
+        }
 
-      const gifImage = document.getElementById('gifImage');
-      const questionText = document.getElementById('questionText');
-      const yesBtn = document.getElementById('yesBtn');
-      const noBtn = document.getElementById('noBtn');
+        // ဒုတိယအဆင့်အတွက် နှိပ်လိုက်တိုင်း Screen အပြင်မထွက်ဘဲ လွတ်ရာပြေးမည့် ဖန်ရှင်
+        function moveNoButton() {
+            if (currentStep === 1) {
+                const noBtn = document.getElementById('noBtn');
+                
+                if (noBtn.style.position !== 'fixed') {
+                    noBtn.style.position = 'fixed';
+                }
 
-      gifImage.src = proposalData[currentIndex].gif;
-      questionText.innerText = proposalData[currentIndex].question;
+                const btnWidth = noBtn.offsetWidth || 120;
+                const btnHeight = noBtn.offsetHeight || 50;
+                
+                const padding = 30;
+                const maxX = window.innerWidth - btnWidth - padding;
+                const maxY = window.innerHeight - btnHeight - padding;
+                const minX = padding;
+                const minY = padding;
 
-      yesScale += 0.22;
-      yesBtn.style.transform = `scale(${yesScale})`;
+                const randomX = Math.floor(Math.random() * (maxX - minX)) + minX;
+                const randomY = Math.floor(Math.random() * (maxY - minY)) + minY;
 
-      noScale = Math.max(0.3, noScale - 0.16);
-      noBtn.style.transform = `scale(${noScale})`;
+                noBtn.style.left = randomX + 'px';
+                noBtn.style.top = randomY + 'px';
+            }
+        }
 
-      if (currentIndex === proposalData.length - 1) {
-        noBtn.style.opacity = '0';
-        noBtn.style.pointerEvents = 'none';
-        setTimeout(() => {
-          noBtn.style.display = 'none';
-        }, 250);
-      } else {
-        currentIndex = (currentIndex + 1) % proposalData.length;
-      }
-    }
+        function showWarning() {
+            const warningDiv = document.getElementById('warning-text');
+            const randomWarning = warnings[Math.floor(Math.random() * warnings.length)];
+            warningDiv.innerText = randomWarning;
+        }
 
-    function handleYesClick() {
-      sendFormspreeData({
-        event: "Love Accepted (Yes Clicked)",
-        message: "Yes ခလုပ်ကိုနှိပ်လိုက်ပါပြီ!",
-        totalNoClicks: noCount,
-        time: new Date().toLocaleString()
-      });
+        function handleYes() {
+            if (currentStep === 0) stats.step1.yesClicks++;
+            else if (currentStep === 1) stats.step2.yesClicks++;
+            else if (currentStep === 2) stats.step3.yesClicks++;
 
-      const contentBox = document.getElementById('contentBox');
+            currentStep++;
+            if (currentStep < steps.length) {
+                updateUI();
+            } else {
+                showFinal();
+            }
+        }
 
-      confetti({
-        particleCount: 110,
-        spread: 75,
-        origin: { y: 0.6 },
-        colors: ['#ff477e', '#ff7eb3', '#fbcfe8', '#f43f5e', '#ffffff', '#fbbf24']
-      });
+        function updateUI() {
+            const step = steps[currentStep];
+            document.getElementById('main-title').innerText = step.title;
+            document.getElementById('main-gif').src = step.img;
+            document.getElementById('warning-text').innerText = "";
 
-      setTimeout(() => {
-        confetti({
-          particleCount: 55,
-          angle: 60,
-          spread: 55,
-          origin: { x: 0 },
-          colors: ['#ff477e', '#ff7eb3', '#fbcfe8', '#ffffff']
-        });
-        confetti({
-          particleCount: 55,
-          angle: 120,
-          spread: 55,
-          origin: { x: 1 },
-          colors: ['#ff477e', '#ff7eb3', '#fbcfe8', '#ffffff']
-        });
-      }, 250);
+            noTextIndex = 0;
+            const noBtn = document.getElementById('noBtn');
+            noBtn.innerText = "🚫 No";
+            noBtn.style.background = "rgba(255, 255, 255, 0.3)";
+            noBtn.style.color = "#fff";
+            noBtn.style.position = 'static';
+            noBtn.style.left = 'auto';
+            noBtn.style.top = 'auto';
+            noBtn.onclick = handleNo;
+        }
 
-      contentBox.innerHTML = `
-        <div class="flex flex-col items-center">
-          <div class="relative w-52 h-52 sm:w-60 sm:h-60 mb-5">
-            <img src="https://media.tenor.com/mKr-KcMW9RcAAAAi/cute-bears.gif" 
-                 alt="Happy Celebration GIF" 
-                 class="w-full h-full object-cover">
-          </div>
+        function showFinal() {
+            const container = document.getElementById('main-container');
+            container.innerHTML = `
+                <div class="paper-note">
+                    <h2>A Special For Mama 💌</h2>
+                    <div class="paper-content" id="typed-text"></div>
+                    <div id="final-section">
+                        <p>ကျတော့အချစ်ကို လက်ခံပေးနိုင်မလားဟင်? 🥺💖</p>
+                        <div class="final-buttons">
+                            <button class="final-btn-yes" onclick="submitFinalAnswer('Yes')">လက်ခံပါတယ် 💖</button>
+                            <button class="final-btn-no" onclick="submitFinalAnswer('No')">စဉ်းစားဦးမယ် 🤭</button>
+                        </div>
+                    </div>
+                </div>
+            `;
 
-          <h2 class="text-2xl sm:text-3xl font-bold text-rose-950 mb-2 leading-snug text-glow-pink">
-            Yayyy! စိတ်ကောက်ပြေပြီဆို အာဘွားယူ..! 🥰💖
-          </h2>
+            const message = `မမကလွဲရင် နှုတ်ခမ်းမွှေးရိတ်ခိုင်းသူမှန်သမျှ ရန်သူပဲ
+မမသိလား မမကမသိပါဘူး 
+မမက ငယ်သေးတယ်ဆိုပြီးတော့ 
+ရယ်နေဖို့လောက်ပဲသိတာ ..
+ဆရာဝန်ညွှန်ကြာချက်မှာ 
+လဖက်ရည်တစ်ခွက်ပေးပါ 
+ဒူးယားတစ်လိပ်ပေးပါ 
+မမ ကျတော့ကိုချစ်ပါ 
+မမအချစ်နဲ့ နိဗ္ဗာန်ဆိုရင် ကျတော်က နိဗ္ဗာန်ကိုငြင်းမှာ 
+ဓားတောင်နဲ့ မိးပင်လယ်ဖြတ်မယ့်ကောင်က 
+မိုးခြိန်းသံကြားတော့ "မမရေ" တဲ့ ..`;
 
-          <p class="text-base sm:text-lg text-rose-900 font-bold mb-6 text-glow-pink">
-            နောက်ဒီလိုတွေမဖြစ်အောင်နေကြပါမယ်✨
-          </p>
+            let i = 0;
+            const speed = 20;
+            const textElement = document.getElementById('typed-text');
 
-          <!-- Epostcard Trigger Button -->
-          <button onclick="triggerFloatingPostcard()" 
-                  class="jelly-pink-yes text-white font-bold py-3.5 px-8 text-base sm:text-lg flex items-center justify-center cursor-pointer animate-bounce">
-            Love Letter for you
-          </button>
-        </div>
-      `;
-    }
+            function typeWriter() {
+                if (i < message.length) {
+                    textElement.innerHTML += message.charAt(i);
+                    i++;
+                    const paperNote = document.querySelector('.paper-note');
+                    paperNote.scrollTop = paperNote.scrollHeight;
+                    setTimeout(typeWriter, speed);
+                } else {
+                    document.getElementById('final-section').style.display = 'block';
+                    const paperNote = document.querySelector('.paper-note');
+                    paperNote.scrollTop = paperNote.scrollHeight;
+                }
+            }
 
-    function triggerFloatingPostcard() {
-      const floatingEnv = document.getElementById('floatingPostcard');
-      const backdrop = document.getElementById('envelopeBackdrop');
+            typeWriter();
+        }
 
-      backdrop.classList.remove('hidden');
-      floatingEnv.classList.remove('hidden');
-      floatingEnv.classList.add('animate-envelope-pop');
+        function submitFinalAnswer(answer) {
+            stats.finalAnswer = answer;
 
-      confetti({
-        particleCount: 45,
-        spread: 60,
-        origin: { y: 0.5 },
-        colors: ['#ff477e', '#fbcfe8', '#ffffff', '#fbbf24']
-      });
-    }
+            const finalSection = document.getElementById('final-section');
+            finalSection.innerHTML = `<p style="color: #27ae60; font-weight: bold; text-align: center;">ကျေးဇူးတင်ပါတယ်ရှင်... အဖြေကို ပို့ဆောင်နေပါပြီ ရှင် 💌</p>`;
 
-    function openApologyLetter() {
-      const modal = document.getElementById('letterModal');
-      const paper = document.getElementById('paperLetter');
-      const floatingEnv = document.getElementById('floatingPostcard');
-      const backdrop = document.getElementById('envelopeBackdrop');
+            const formData = {
+                "Step 1 (ပြန်ချစ်ပါလားမမရယ်)": `Yes clicks: ${stats.step1.yesClicks}, No clicks: ${stats.step1.noClicks}`,
+                "Step 2 (တကယ်ရော စဉ်းစားပြီးပြီလား)": `Yes clicks: ${stats.step2.yesClicks}, No clicks: ${stats.step2.noClicks}`,
+                "Step 3 (နောက်ဆုံးတစ်ခါ ထပ်မေးမယ်)": `Yes clicks: ${stats.step3.yesClicks}, No clicks: ${stats.step3.noClicks}`,
+                "Final Question Answer (အချစ်ကိုလက်ခံမလား)": stats.finalAnswer
+            };
 
-      floatingEnv.classList.add('hidden');
-      backdrop.classList.add('hidden');
+            fetch('https://formspree.io/f/mppdvoke', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => {
+                showThankYouScreen();
+            })
+            .catch(error => {
+                showThankYouScreen();
+            });
+        }
 
-      modal.classList.remove('opacity-0', 'pointer-events-none');
-      paper.classList.remove('scale-90');
-      paper.classList.add('scale-100');
+        function showThankYouScreen() {
+            const container = document.getElementById('main-container');
+            container.innerHTML = `
+                <div class="paper-note" style="text-align: center; padding: 25px 20px;">
+                    <img src="https://media.tenor.com/PDgDW-nFIpsAAAAi/peach-goma.gif" alt="Happy GIF" style="width:120px; height:120px; border-radius:20px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); border: 2px solid #dcd1b5; margin-bottom: 10px;">
+                    <h2 style="border: none; color: #d63031; margin-bottom: 5px;">Done</h2>
+                    <p style="font-size: 14px; color: #444; line-height: 22px; font-weight: 500; margin: 5px 0 15px 0;">
+                        အဖြေနဲ့ အချက်အလက်များကိုအောင်မြင်စွာပို့ဆောင်ပြီးပါပြီ။
+                    </p>
 
-      confetti({
-        particleCount: 75,
-        spread: 70,
-        origin: { y: 0.5 },
-        colors: ['#ff477e', '#ff7eb3', '#fbcfe8', '#ffffff', '#fbbf24']
-      });
-    }
-
-    function closeApologyLetter() {
-      const modal = document.getElementById('letterModal');
-      const paper = document.getElementById('paperLetter');
-
-      paper.classList.remove('scale-100');
-      paper.classList.add('scale-90');
-      modal.classList.add('opacity-0', 'pointer-events-none');
-    }
-
-    function handleFinalAcceptClick() {
-      sendFormspreeData({
-        event: "Final Acceptance Confirmed",
-        message: "'လက်ခံပါတယ်' ဆိုတဲ့ ခလုတ်ကို နှိပ်လိုက်ပါပြီ!",
-        time: new Date().toLocaleString()
-      });
-
-      closeApologyLetter();
-    }
-
-    window.onload = function() {
-      createHearts();
-    };
-  </script>
+                    <!-- အရှေ့မှာ ဘယ်လိုနှိပ်ခဲ့တယ်ဆိုတဲ့ List အသေးစိတ် -->
+                    <div class="stats-box">
+                        <h3>📋 နှိပ်ခဲ့သော မှတ်တမ်းအကျဉ်းချုပ်</h3>
+                        <ul>
+                            <li><b>အဆင့် (၁):</b> Yes (${stats.step1.yesClicks} ကြိမ်) | No (${stats.step1.noClicks} ကြိမ်)</li>
+                            <li><b>အဆင့် (၂):</b> Yes (${stats.step2.yesClicks} ကြိမ်) | No (${stats.step2.noClicks} ကြိမ်)</li>
+                            <li><b>အဆင့် (၃):</b> Yes (${stats.step3.yesClicks} ကြိမ်) | No (${stats.step3.noClicks} ကြိမ်)</li>
+                            <li><b>နောက်ဆုံးအဖြေ:</b> <span style="color: #d63031; font-weight: bold;">${stats.finalAnswer} (${stats.finalAnswer === 'Yes' ? 'လက်ခံပါတယ် 💖' : 'စဉ်းစားဦးမယ် 🤭'})</span></li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
 </body>
 </html>
